@@ -124,6 +124,11 @@
         .btn-gradient:active {
             opacity: 0.75;
         }
+        .btn-gradient:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
         .btn-outline {
             background: #ffffff;
             color: #003366;
@@ -310,13 +315,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Toggle styles */
-        .area-toggle {
-            display: flex;
-            border: 1px solid #cfd8dc;
-            border-radius: 4px;
-            overflow: hidden;
-        }
+        /* Toggle styles (reused for modal unit toggle) */
         .toggle-btn {
             background: #ffffff;
             border: none;
@@ -334,6 +333,331 @@
         }
         .toggle-btn:not(.active):hover {
             background: #f0f4f8;
+        }
+
+        /* ===== Area field + Add Area pill ===== */
+        .area-readonly {
+            background-color: #f3f4f6;
+            cursor: pointer;
+        }
+        
+        /* Glossy Shine Sweep Animation */
+        .btn-pill {
+            background: linear-gradient(135deg, #d32f2f 0%, #1976d2 100%);
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            padding: 0.3rem 0.85rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: opacity 0.2s;
+            font-family: 'Roboto', sans-serif;
+            white-space: nowrap;
+            line-height: 1.2;
+            
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-pill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shineSweep 3s infinite;
+        }
+        @keyframes shineSweep {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .btn-pill:hover { opacity: 0.9; }
+        .btn-pill:active { opacity: 0.75; }
+        .btn-pill i { font-size: 0.7rem; position: relative; z-index: 1; }
+        .btn-pill span { position: relative; z-index: 1; }
+
+        /* ===== Modal ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-content {
+            background: #ffffff;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        @media (max-width: 640px) {
+            .modal-overlay {
+                padding: 0;
+                align-items: stretch;
+            }
+            .modal-content {
+                max-width: none;
+                max-height: none;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #003366;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .modal-header h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            flex: 1;
+            margin: 0;
+        }
+        .modal-close-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 0.25rem;
+            line-height: 1;
+        }
+        .modal-close-btn:hover {
+            opacity: 0.8;
+        }
+        .unit-toggle {
+            display: flex;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .unit-toggle .toggle-btn {
+            background: transparent;
+            color: rgba(255,255,255,0.85);
+            padding: 0.25rem 0.7rem;
+            font-size: 0.8rem;
+        }
+        .unit-toggle .toggle-btn.active {
+            background: #ffffff;
+            color: #003366;
+        }
+        .unit-toggle .toggle-btn:not(.active):hover {
+            background: rgba(255,255,255,0.15);
+        }
+        .modal-body {
+            padding: 1.25rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .modal-footer {
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+            background: #fafbfc;
+            flex-shrink: 0;
+        }
+        .modal-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #003366;
+            margin: 1rem 0 0.5rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        /* Optional areas grid */
+        .optional-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #1f2937;
+            cursor: pointer;
+            line-height: 1.4;
+            margin-top: 0.5rem;
+        }
+        .checkbox-row input[type="checkbox"] {
+            margin-top: 0.15rem;
+            width: 1rem;
+            height: 1rem;
+            accent-color: #003366;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .summary-box {
+            background: #f0f7ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            padding: 0.2rem 0;
+            color: #1f2937;
+            gap: 1rem;
+        }
+        .summary-row span:first-child {
+            color: #4b5563;
+        }
+        .summary-row span:last-child {
+            font-weight: 500;
+            text-align: right;
+        }
+        .summary-row.total {
+            border-top: 1px solid #bfdbfe;
+            margin-top: 0.4rem;
+            padding-top: 0.5rem;
+            font-weight: 700;
+            color: #003366;
+            font-size: 0.95rem;
+        }
+        .summary-row.total span:first-child {
+            color: #003366;
+        }
+        .summary-row.total span:last-child {
+            color: #1976d2;
+            font-weight: 700;
+        }
+
+        /* Optional-area chips */
+        .optional-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+        .chip-btn {
+            background: #f0f4f8;
+            border: 1px dashed #cfd8dc;
+            border-radius: 9999px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #003366;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.2s;
+            font-family: 'Roboto', sans-serif;
+        }
+        .chip-btn:hover {
+            background: #e0e8f0;
+            border-color: #003366;
+        }
+        .chip-btn i {
+            font-size: 0.7rem;
+        }
+        .optional-input-row {
+            display: flex;
+            gap: 0.4rem;
+            align-items: stretch;
+            width: 100%;
+        }
+        .optional-input-row input {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+        }
+        .remove-optional-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            border-radius: 4px;
+            padding: 0 0.7rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .remove-optional-btn:hover {
+            background: #fecaca;
+        }
+
+        /* ===== Modal two-column layout on desktop ===== */
+        @media (min-width: 768px) {
+            .modal-content {
+                max-width: 880px;
+                max-height: 88vh;
+            }
+            .modal-body {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr;
+                gap: 1.75rem;
+                align-items: start;
+            }
+            .modal-body-right {
+                align-self: start;
+            }
+            .modal-body-right .summary-box {
+                margin-top: 0;
+            }
+
+            /* Optional areas: single row of 4, spanning full width */
+            .optional-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 0.5rem;
+            }
+            .optional-grid .form-group {
+                margin-bottom: 0;
+                min-width: 0;
+            }
+            
+            .optional-grid .form-label {
+                font-size: 0.7rem;
+                line-height: 1.2;
+                margin-bottom: 0.25rem;
+                min-height: 2.4em;
+            }
+            
+            .optional-grid .form-input {
+                padding: 0.4rem 0.4rem;
+                font-size: 0.8rem;
+            }
+            .optional-grid .optional-input-row {
+                width: 100%;
+                gap: 0.25rem;
+            }
+            .optional-grid .remove-optional-btn {
+                padding: 0 0.4rem;
+                font-size: 0.75rem;
+            }
         }
     </style>
 </head>
@@ -395,19 +719,18 @@
                         </select>
                     </div>
 
-                    <!-- Carpet/Built-up toggle field -->
+                    <!-- Built-up Area (disabled) + pill Add Area button -->
                     <div class="form-group">
                         <div class="flex items-center justify-between mb-1">
-                            <label class="form-label" id="areaLabel" for="carpetArea">
-                                Carpet Area (m²) <span class="text-red-600">*</span>
+                            <label class="form-label" for="carpetArea" style="margin-bottom:0;">
+                                Built-up Area (m²) <span class="text-red-600">*</span>
                             </label>
-                            <div class="area-toggle" id="areaToggle">
-                                <button type="button" class="toggle-btn active" data-mode="carpet">Carpet</button>
-                                <button type="button" class="toggle-btn" data-mode="builtup">Built-up</button>
-                            </div>
+                            <button type="button" class="btn-pill" id="addAreaBtn">
+                                <i class="fa-solid fa-plus"></i> <span>Add Area</span>
+                            </button>
                         </div>
-                        <input type="number" id="carpetArea" class="form-input" placeholder="e.g. 65.5" min="0.1" step="0.001" required>
-                        <input type="hidden" id="areaMode" value="carpet">
+                        <input type="number" id="carpetArea" class="form-input area-readonly" placeholder="Click Add Area" step="0.001" min="0" readonly required>
+                        <input type="hidden" id="areaMode" value="builtup">
                     </div>
 
                     <div class="form-group">
@@ -529,6 +852,107 @@
         <i class="fa-solid fa-code mr-1"></i> Developed by <a href="https://github.com/yasirdivde" target="_blank">Yasir Divde</a>
     </footer>
 
+    <!-- ===== Add / Edit Area Modal ===== -->
+    <div id="areaModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fa-solid fa-ruler-combined mr-1"></i> Add Area - FLAT</h2>
+                <div class="unit-toggle">
+                    <button type="button" class="toggle-btn active" data-unit="sqm">m²</button>
+                    <button type="button" class="toggle-btn" data-unit="sqft">ft²</button>
+                </div>
+                <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- LEFT COLUMN: inputs -->
+                <div class="modal-body-left">
+                    <div class="form-group">
+                        <label class="form-label" for="modalCarpetArea">Carpet Area (<span class="unit-label">m²</span>)</label>
+                        <input type="number" id="modalCarpetArea" class="form-input" placeholder="e.g. 65.5" step="0.001" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="modalBuiltupArea">Built-up Area (<span class="unit-label">m²</span>)</label>
+                        <input type="number" id="modalBuiltupArea" class="form-input" placeholder="e.g. 78.6" step="0.001" min="0">
+                    </div>
+
+                    <label class="checkbox-row" for="saleResaleCheckbox">
+                        <input type="checkbox" id="saleResaleCheckbox">
+                        <span>Sale/Resale of built up Property constructed after circular <strong>dt.02/01/2018</strong></span>
+                    </label>
+
+                    <div class="modal-section-title">Additional Areas (Optional)</div>
+                    <div class="optional-chips" id="optionalAreaChips">
+                        <button type="button" class="chip-btn" data-area-key="enclosedBalcony">
+                            <i class="fa-solid fa-plus"></i> Enclosed Balcony
+                        </button>
+                        <button type="button" class="chip-btn" data-area-key="fb">
+                            <i class="fa-solid fa-plus"></i> F. B.
+                        </button>
+                        <button type="button" class="chip-btn" data-area-key="db">
+                            <i class="fa-solid fa-plus"></i> D. B.
+                        </button>
+                        <button type="button" class="chip-btn" data-area-key="deck">
+                            <i class="fa-solid fa-plus"></i> Deck
+                        </button>
+                    </div>
+
+                    <div class="optional-grid" id="optionalAreasContainer" style="margin-top:0.75rem;">
+                        <div class="form-group optional-field hidden" data-area-key="enclosedBalcony">
+                            <label class="form-label" for="modalEnclosedBalcony">Enclosed Balcony (<span class="unit-label">m²</span>)</label>
+                            <div class="optional-input-row">
+                                <input type="number" id="modalEnclosedBalcony" class="form-input" placeholder="0" step="0.001" min="0">
+                                <button type="button" class="remove-optional-btn" data-area-key="enclosedBalcony" title="Remove" aria-label="Remove">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group optional-field hidden" data-area-key="fb">
+                            <label class="form-label" for="modalFB">F. B. (<span class="unit-label">m²</span>)</label>
+                            <div class="optional-input-row">
+                                <input type="number" id="modalFB" class="form-input" placeholder="0" step="0.001" min="0">
+                                <button type="button" class="remove-optional-btn" data-area-key="fb" title="Remove" aria-label="Remove">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group optional-field hidden" data-area-key="db">
+                            <label class="form-label" for="modalDB">D. B. (<span class="unit-label">m²</span>)</label>
+                            <div class="optional-input-row">
+                                <input type="number" id="modalDB" class="form-input" placeholder="0" step="0.001" min="0">
+                                <button type="button" class="remove-optional-btn" data-area-key="db" title="Remove" aria-label="Remove">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group optional-field hidden" data-area-key="deck">
+                            <label class="form-label" for="modalDeck">Deck (<span class="unit-label">m²</span>)</label>
+                            <div class="optional-input-row">
+                                <input type="number" id="modalDeck" class="form-input" placeholder="0" step="0.001" min="0">
+                                <button type="button" class="remove-optional-btn" data-area-key="deck" title="Remove" aria-label="Remove">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: live summary -->
+                <div class="modal-body-right">
+                    <div class="summary-box" id="modalSummary"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-outline" id="modalCancelBtn">Cancel</button>
+                <button type="button" class="btn-gradient" id="modalSaveBtn">
+                    <i class="fa-solid fa-check"></i> Save Area
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         (function() {
             const form = document.getElementById('flatForm');
@@ -547,7 +971,326 @@
             const propertyAge = document.getElementById('propertyAge');
             const floorNumber = document.getElementById('floorNumber');
 
-            // Hide error on input
+            // ===== Modal element refs =====
+            const areaModal = document.getElementById('areaModal');
+            const addAreaBtn = document.getElementById('addAreaBtn');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            const modalCancelBtn = document.getElementById('modalCancelBtn');
+            const modalSaveBtn = document.getElementById('modalSaveBtn');
+            const modalCarpetArea = document.getElementById('modalCarpetArea');
+            const modalBuiltupArea = document.getElementById('modalBuiltupArea');
+            const saleResaleCheckbox = document.getElementById('saleResaleCheckbox');
+            const modalSummary = document.getElementById('modalSummary');
+
+            // ===== Optional area definitions =====
+            const optionalAreaDefs = {
+                enclosedBalcony: { label: 'Enclosed Balcony', inputId: 'modalEnclosedBalcony', valueKey: 'enclosedBalconySqm' },
+                fb:              { label: 'F. B.',            inputId: 'modalFB',              valueKey: 'fbSqm' },
+                db:              { label: 'D. B.',            inputId: 'modalDB',              valueKey: 'dbSqm' },
+                deck:            { label: 'Deck',             inputId: 'modalDeck',            valueKey: 'deckSqm' }
+            };
+
+            // ===== Modal state =====
+            const FT_PER_SQM = 10.76;
+            let modalUnit = 'sqm';
+            let savedAreaData = null;
+            let isSyncing = false;
+            let lastEdited = 'carpet';
+            const enabledOptional = {
+                enclosedBalcony: false,
+                fb: false,
+                db: false,
+                deck: false
+            };
+
+            // ===== Helpers =====
+            function round3(n) { return Math.round(n * 1000) / 1000; }
+            function fmtNum(n) {
+                if (!isFinite(n) || isNaN(n)) return '0';
+                return round3(n).toString();
+            }
+            function fmtField(n) {
+                if (!n || !isFinite(n) || isNaN(n) || n === 0) return '';
+                return round3(n).toString();
+            }
+            function getFactor() { return saleResaleCheckbox.checked ? 1.10 : 1.20; }
+            function toDisplay(sqm) { return modalUnit === 'sqft' ? sqm * FT_PER_SQM : sqm; }
+            function fromDisplay(val) { return modalUnit === 'sqft' ? val / FT_PER_SQM : val; }
+
+            // ===== Enable / disable optional fields (UI only) =====
+            function enableOptionalAreaUI(key) {
+                const field = document.querySelector(`.optional-field[data-area-key="${key}"]`);
+                const chip = document.querySelector(`.chip-btn[data-area-key="${key}"]`);
+                if (field) field.classList.remove('hidden');
+                if (chip) chip.classList.add('hidden');
+                enabledOptional[key] = true;
+            }
+            function disableOptionalAreaUI(key) {
+                const field = document.querySelector(`.optional-field[data-area-key="${key}"]`);
+                const chip = document.querySelector(`.chip-btn[data-area-key="${key}"]`);
+                if (field) field.classList.add('hidden');
+                if (chip) chip.classList.remove('hidden');
+                enabledOptional[key] = false;
+            }
+
+            // ===== Sync carpet <-> built-up =====
+            function syncBuiltupFromCarpet() {
+                if (isSyncing) return;
+                isSyncing = true;
+                const carpet = parseFloat(modalCarpetArea.value) || 0;
+                const builtup = carpet * getFactor();
+                modalBuiltupArea.value = carpet > 0 ? round3(builtup).toString() : '';
+                isSyncing = false;
+                updateSummary();
+                updateSaveBtnState();
+            }
+
+            function syncCarpetFromBuiltup() {
+                if (isSyncing) return;
+                isSyncing = true;
+                const builtup = parseFloat(modalBuiltupArea.value) || 0;
+                const carpet = builtup > 0 ? builtup / getFactor() : 0;
+                modalCarpetArea.value = builtup > 0 ? round3(carpet).toString() : '';
+                isSyncing = false;
+                updateSummary();
+                updateSaveBtnState();
+            }
+
+            function updateSaveBtnState() {
+                const carpet = parseFloat(modalCarpetArea.value) || 0;
+                modalSaveBtn.disabled = carpet <= 0;
+            }
+
+            // ===== Unit labels / buttons =====
+            function updateUnitLabels() {
+                const label = modalUnit === 'sqm' ? 'm²' : 'ft²';
+                document.querySelectorAll('#areaModal .unit-label').forEach(el => {
+                    el.textContent = label;
+                });
+            }
+            function updateUnitButtons() {
+                document.querySelectorAll('.unit-toggle .toggle-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.unit === modalUnit);
+                });
+            }
+
+            // ===== Summary =====
+            function updateSummary() {
+                const carpet = parseFloat(modalCarpetArea.value) || 0;
+                const initialBuiltup = carpet * getFactor();
+                const unitLabel = modalUnit === 'sqm' ? 'm²' : 'ft²';
+                const pct = saleResaleCheckbox.checked ? '10' : '20';
+
+                let totalBuiltup = initialBuiltup;
+                const rows = [
+                    `<div class="summary-row"><span>Carpet Area</span><span>${fmtNum(carpet)} ${unitLabel}</span></div>`,
+                    `<div class="summary-row"><span>Initial Built-up (Carpet + ${pct}%)</span><span>${fmtNum(initialBuiltup)} ${unitLabel}</span></div>`
+                ];
+
+                Object.keys(optionalAreaDefs).forEach(key => {
+                    if (enabledOptional[key]) {
+                        const val = parseFloat(document.getElementById(optionalAreaDefs[key].inputId).value) || 0;
+                        totalBuiltup += val;
+                        rows.push(`<div class="summary-row"><span>${optionalAreaDefs[key].label}</span><span>${fmtNum(val)} ${unitLabel}</span></div>`);
+                    }
+                });
+
+                const totalSqm = fromDisplay(totalBuiltup);
+                
+                let totalDisplayHtml = '';
+                if (modalUnit === 'sqft') {
+                    totalDisplayHtml = `${fmtNum(totalBuiltup)} ft²<br><span style="font-size:0.85em; font-weight:600; color:#1976d2;">= ${fmtNum(totalSqm)} m²</span>`;
+                } else {
+                    totalDisplayHtml = `${fmtNum(totalBuiltup)} m²`;
+                }
+                
+                rows.push(`<div class="summary-row total"><span>Total Built-up Area</span><span style="text-align:right; line-height:1.3;">${totalDisplayHtml}</span></div>`);
+
+                modalSummary.innerHTML = rows.join('');
+            }
+
+            // ===== Open / close =====
+            function openModal() {
+                modalUnit = 'sqm';
+                updateUnitButtons();
+
+                if (savedAreaData) {
+                    modalTitle.innerHTML = '<i class="fa-solid fa-ruler-combined mr-1"></i> Edit Area - FLAT';
+                } else {
+                    modalTitle.innerHTML = '<i class="fa-solid fa-ruler-combined mr-1"></i> Add Area - FLAT';
+                }
+
+                // Reset everything
+                modalCarpetArea.value = '';
+                modalBuiltupArea.value = '';
+                saleResaleCheckbox.checked = false;
+                Object.keys(optionalAreaDefs).forEach(key => {
+                    const input = document.getElementById(optionalAreaDefs[key].inputId);
+                    if (input) input.value = '';
+                    disableOptionalAreaUI(key);
+                });
+                lastEdited = 'carpet';
+
+                // Restore saved data
+                if (savedAreaData) {
+                    modalCarpetArea.value = fmtField(toDisplay(savedAreaData.carpetSqm));
+                    saleResaleCheckbox.checked = savedAreaData.saleResale;
+
+                    Object.keys(optionalAreaDefs).forEach(key => {
+                        const wasEnabled = savedAreaData.optionalEnabled ? savedAreaData.optionalEnabled[key] : false;
+                        if (wasEnabled) {
+                            enableOptionalAreaUI(key);
+                            const savedVal = savedAreaData[optionalAreaDefs[key].valueKey];
+                            if (savedVal && savedVal > 0) {
+                                const input = document.getElementById(optionalAreaDefs[key].inputId);
+                                input.value = fmtField(toDisplay(savedVal));
+                            }
+                        }
+                    });
+
+                    syncBuiltupFromCarpet();
+                } else {
+                    updateSummary();
+                    updateSaveBtnState();
+                }
+
+                updateUnitLabels();
+                areaModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                areaModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            // ===== Unit toggle =====
+            function switchUnit(newUnit) {
+                if (newUnit === modalUnit) return;
+                const convert = (val) => {
+                    if (!val || isNaN(val)) return '';
+                    return newUnit === 'sqft'
+                        ? round3(val * FT_PER_SQM).toString()
+                        : round3(val / FT_PER_SQM).toString();
+                };
+
+                modalCarpetArea.value = convert(parseFloat(modalCarpetArea.value));
+                modalBuiltupArea.value = convert(parseFloat(modalBuiltupArea.value));
+
+                Object.keys(optionalAreaDefs).forEach(key => {
+                    if (enabledOptional[key]) {
+                        const input = document.getElementById(optionalAreaDefs[key].inputId);
+                        input.value = convert(parseFloat(input.value));
+                    }
+                });
+
+                modalUnit = newUnit;
+                updateUnitButtons();
+                updateUnitLabels();
+                updateSummary();
+            }
+
+            // ===== Save =====
+            function saveArea() {
+                const carpet = parseFloat(modalCarpetArea.value) || 0;
+                if (carpet <= 0) return;
+
+                let totalBuiltup = carpet * getFactor();
+                const optionalValues = {};
+                Object.keys(optionalAreaDefs).forEach(key => {
+                    const val = enabledOptional[key]
+                        ? (parseFloat(document.getElementById(optionalAreaDefs[key].inputId).value) || 0)
+                        : 0;
+                    optionalValues[key] = val;
+                    totalBuiltup += val;
+                });
+
+                const totalSqm = fromDisplay(totalBuiltup);
+
+                savedAreaData = {
+                    carpetSqm: fromDisplay(carpet),
+                    saleResale: saleResaleCheckbox.checked,
+                    optionalEnabled: { ...enabledOptional },
+                    enclosedBalconySqm: fromDisplay(optionalValues.enclosedBalcony),
+                    fbSqm: fromDisplay(optionalValues.fb),
+                    dbSqm: fromDisplay(optionalValues.db),
+                    deckSqm: fromDisplay(optionalValues.deck)
+                };
+
+                carpetArea.value = round3(totalSqm).toString();
+                updateAddAreaButton();
+                closeModal();
+            }
+
+            function updateAddAreaButton() {
+                if (savedAreaData) {
+                    addAreaBtn.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> <span>Edit Area</span>';
+                } else {
+                    addAreaBtn.innerHTML = '<i class="fa-solid fa-plus"></i> <span>Add Area</span>';
+                }
+            }
+
+            // ===== Modal events =====
+            addAreaBtn.addEventListener('click', openModal);
+            carpetArea.addEventListener('click', openModal);
+            modalCloseBtn.addEventListener('click', closeModal);
+            modalCancelBtn.addEventListener('click', closeModal);
+            modalSaveBtn.addEventListener('click', saveArea);
+
+            areaModal.addEventListener('click', (e) => {
+                if (e.target === areaModal) closeModal();
+            });
+
+            modalCarpetArea.addEventListener('input', () => {
+                lastEdited = 'carpet';
+                syncBuiltupFromCarpet();
+            });
+            modalBuiltupArea.addEventListener('input', () => {
+                lastEdited = 'builtup';
+                syncCarpetFromBuiltup();
+            });
+            saleResaleCheckbox.addEventListener('change', () => {
+                if (lastEdited === 'carpet') syncBuiltupFromCarpet();
+                else syncCarpetFromBuiltup();
+            });
+
+            // Optional input listeners
+            Object.keys(optionalAreaDefs).forEach(key => {
+                const input = document.getElementById(optionalAreaDefs[key].inputId);
+                if (input) input.addEventListener('input', updateSummary);
+            });
+
+            // Chip buttons (add optional area)
+            document.querySelectorAll('.chip-btn').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const key = chip.dataset.areaKey;
+                    enableOptionalAreaUI(key);
+                    setTimeout(() => {
+                        const input = document.getElementById(optionalAreaDefs[key].inputId);
+                        if (input) input.focus();
+                    }, 50);
+                    updateSummary();
+                });
+            });
+
+            // Remove buttons (remove optional area)
+            document.querySelectorAll('.remove-optional-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.areaKey;
+                    const input = document.getElementById(optionalAreaDefs[key].inputId);
+                    if (input) input.value = '';
+                    disableOptionalAreaUI(key);
+                    updateSummary();
+                });
+            });
+
+            // Unit toggle buttons
+            document.querySelectorAll('.unit-toggle .toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchUnit(btn.dataset.unit));
+            });
+
+            // ===== Hide error on input =====
             [sectorNumber, carpetArea, terraceArea, propertyAge, floorNumber].forEach(input => {
                 input.addEventListener('input', function() {
                     errorMessage.classList.add('hidden');
@@ -557,29 +1300,7 @@
                 });
             });
 
-            // Toggle logic
-            const toggleButtons = document.querySelectorAll('.toggle-btn');
-            const areaModeInput = document.getElementById('areaMode');
-            const areaLabel = document.getElementById('areaLabel');
-            const areaInput = document.getElementById('carpetArea');
-
-            toggleButtons.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    toggleButtons.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    const mode = this.dataset.mode;
-                    areaModeInput.value = mode;
-                    if (mode === 'builtup') {
-                        areaLabel.innerHTML = 'Built-up Area (m²) <span class="text-red-600">*</span>';
-                        areaInput.placeholder = 'e.g. 78.6';
-                    } else {
-                        areaLabel.innerHTML = 'Carpet Area (m²) <span class="text-red-600">*</span>';
-                        areaInput.placeholder = 'e.g. 65.5';
-                    }
-                });
-            });
-
-            // Form submit
+            // ===== Form submit =====
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
 
@@ -605,12 +1326,8 @@
             document.getElementById('resetBtn').addEventListener('click', function() {
                 form.reset();
                 errorMessage.classList.add('hidden');
-                // Reset toggle to carpet
-                toggleButtons.forEach(b => b.classList.remove('active'));
-                toggleButtons[0].classList.add('active');
-                areaModeInput.value = 'carpet';
-                areaLabel.innerHTML = 'Carpet Area (m²) <span class="text-red-600">*</span>';
-                areaInput.placeholder = 'e.g. 65.5';
+                savedAreaData = null;
+                updateAddAreaButton();
             });
 
             backToFormLink.addEventListener('click', function(e) {
@@ -673,7 +1390,7 @@
             });
         })();
     </script>
-        <!-- Additional script to preserve image display --> 
+    <!-- Additional script to preserve image display --> 
     <script>
         const style = document.createElement('style');
         document.head.appendChild(style);
