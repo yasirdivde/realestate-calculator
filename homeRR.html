@@ -227,33 +227,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Redirect loading overlay */
-        .redirect-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(255,255,255,0.95);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        .redirect-spinner {
-            width: 40px;
-            height: 40px;
-            border: 3px solid #cfd8dc;
-            border-top-color: #003366;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
         /* Footer – subtle, no background */
         .gov-footer {
             text-align: center;
@@ -409,12 +382,6 @@
         <i class="fa-solid fa-code mr-1"></i> Developed by <a href="https://github.com/yasirdivde" target="_blank">Yasir Divde</a>
     </footer>
 
-    <!-- Redirect overlay -->
-    <div class="redirect-overlay hidden" id="redirectOverlay">
-        <div class="redirect-spinner"></div>
-        <div class="text-gray-600 font-medium" id="redirectText">Redirecting...</div>
-    </div>
-
     <script>
         (function() {
             const step1 = document.getElementById('step1');
@@ -429,8 +396,6 @@
             const propertyInputs = document.querySelectorAll('input[name="propertyType"]');
             const locationInputs = document.querySelectorAll('input[name="location"]');
             const backBtn = document.getElementById('backBtn');
-            const redirectOverlay = document.getElementById('redirectOverlay');
-            const redirectText = document.getElementById('redirectText');
 
             let selectedProperty = '';
             let selectedLocation = '';
@@ -438,16 +403,6 @@
             function updateStepTexts() {
                 step1Text.textContent = selectedProperty ? (selectedProperty === 'flat' ? 'Flat' : 'Shop') : 'Property Type';
                 step2Text.textContent = selectedLocation ? (selectedLocation === 'kharghar' ? 'Kharghar' : 'Taloja') : 'Location';
-            }
-
-            function redirectUser(property, location) {
-                const target = location + '/' + property + '.html';
-                redirectText.textContent = 'Redirecting to ' + target + '...';
-                redirectOverlay.classList.remove('hidden');
-                
-                setTimeout(() => {
-                    window.location.href = target;
-                }, 2000);
             }
 
             propertyInputs.forEach((input, index) => {
@@ -477,9 +432,9 @@
                         step2Indicator.classList.remove('active');
                         updateStepTexts();
 
-                        setTimeout(() => {
-                            redirectUser(selectedProperty, selectedLocation);
-                        }, 300);
+                        // Immediate redirect
+                        const target = selectedLocation + '/' + selectedProperty + '.html';
+                        window.location.href = target;
                     }
                 });
             });
