@@ -58,16 +58,17 @@ function numberToWords(num) {
 }
 
 // ********************* Main Calculation *********************
-function calculateAndPopulate() {
-    // Get form values using the new IDs
+function calculateAndPopulate(builtupAreaSqm, terraceAreaSqm, openBalconySqm, terraceAboveSqm) {
+    // Get form values
     const sectorNo = document.getElementById('sectorNumber').value;
-    const carpetAreaInput = parseFloat(document.getElementById('carpetArea').value);
-    const terraceAreaInput = parseFloat(document.getElementById('terraceArea').value) || 0;
     const ghasara = document.getElementById('propertyAge').value;
     const floorNumber = document.getElementById('floorNumber').value;
 
-    // The area is now always the total built-up area calculated from the modal
-    const area = carpetAreaInput.toFixed(3);
+    // The area is exactly what was passed in from the modal
+    const area = builtupAreaSqm.toFixed(3);
+    const terraceArea = (terraceAreaSqm || 0).toFixed(3);
+    const openBalconyArea = (openBalconySqm || 0).toFixed(3);
+    const terraceAboveArea = (terraceAboveSqm || 0).toFixed(3);
 
     // ----- Sector rates (resiValue & landValue) for Taloja -----
     let resiValue, landValue;
@@ -122,8 +123,13 @@ function calculateAndPopulate() {
 
     // ----- Total values -----
     const total = area * applicableRate;
-    const totalTerraceArea = terraceAreaInput * (applicableRate * 40 / 100);
-    const grandTotal = total + totalTerraceArea;
+    
+    // New formulas applied here
+    const totalTerraceArea = terraceArea * (applicableRate * 40 / 100);
+    const totalOpenBalconyArea = openBalconyArea * (applicableRate * 40 / 100);
+    const totalTerraceAboveArea = terraceAboveArea * (applicableRate * 25 / 100);
+    
+    const grandTotal = total + totalTerraceArea + totalOpenBalconyArea + totalTerraceAboveArea;
     const roundedTotal = Math.ceil(grandTotal / 100) * 100;
     const formattedTotal = formatIndianNumber(roundedTotal);
     const wordsTotal = numberToWords(roundedTotal);
@@ -133,7 +139,7 @@ function calculateAndPopulate() {
     document.getElementById('PropValue').textContent = formatIndianNumber(resiValue);
     document.getElementById('LandValue').textContent = formatIndianNumber(landValue);
     document.getElementById('CArea').textContent = area;
-    document.getElementById('TerArea').textContent = terraceAreaInput;
+    document.getElementById('TerArea').textContent = terraceArea;
     document.getElementById('flrN').textContent = floorNumber;
     document.getElementById('ghasara1').textContent = ghasara;
     document.getElementById('ghasara2').textContent = ghasaraFall;
@@ -142,5 +148,13 @@ function calculateAndPopulate() {
     document.getElementById('totalW').textContent = wordsTotal;
 
     // Hide terrace row if terrace area is zero
-    document.getElementById('terraceRow').style.display = (terraceAreaInput == 0) ? 'none' : 'table-row';
+    document.getElementById('terraceRow').style.display = (terraceArea == 0) ? 'none' : 'table-row';
+
+    // Update Open Balcony row
+    document.getElementById('OpenBalconyArea').textContent = openBalconyArea;
+    document.getElementById('openBalconyRow').style.display = (openBalconyArea == 0) ? 'none' : 'table-row';
+    
+    // Update Terrace Above row
+    document.getElementById('TerraceAboveArea').textContent = terraceAboveArea;
+    document.getElementById('terraceAboveRow').style.display = (terraceAboveArea == 0) ? 'none' : 'table-row';
 }

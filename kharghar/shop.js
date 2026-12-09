@@ -58,20 +58,14 @@ function numberToWords(num) {
 }
 
 // ********************* Main Calculation *********************
-function calculateAndPopulate() {
-    // Get form values using the new IDs
+function calculateAndPopulate(builtupAreaSqm, loftAreaSqm) {
+    // Get form values
     const sectorNo = document.getElementById('sectorNumber').value;
-    const carpetAreaInput = parseFloat(document.getElementById('carpetArea').value);
     const ghasara = document.getElementById('propertyAge').value;
-    const areaMode = document.getElementById('areaMode').value; // 'carpet' or 'builtup'
 
-    // Determine built-up area based on toggle
-    let area;
-    if (areaMode === 'builtup') {
-        area = carpetAreaInput.toFixed(3); // already built-up
-    } else {
-        area = (carpetAreaInput * 1.2).toFixed(3); // carpet → built-up (20% uplift)
-    }
+    // The areas are exactly what was passed in from the modal, rounded to 3 decimals
+    const area = (builtupAreaSqm || 0).toFixed(3);
+    const loftArea = (loftAreaSqm || 0).toFixed(3);
 
     // ----- Sector rates (commercial comiValue & landValue) -----
     let comiValue, landValue;
@@ -136,9 +130,14 @@ function calculateAndPopulate() {
     const fallValue = (riseValue * (1 - (ghasaraFall / 100))) + landValue;
     const applicableRate = Math.ceil(fallValue);
 
-    // ----- Total values (no terrace for shop) -----
-    const total = area * applicableRate;
-    const roundedTotal = Math.ceil(total / 100) * 100;
+    // ----- Total values -----
+    const total = Number(area) * applicableRate;
+    
+    // Loft formula applied here (25% of applicable rate)
+    const totalLoftArea = Number(loftArea) * (applicableRate * 25 / 100);
+    
+    const grandTotal = total + totalLoftArea;
+    const roundedTotal = Math.ceil(grandTotal / 100) * 100;
     const formattedTotal = formatIndianNumber(roundedTotal);
     const wordsTotal = numberToWords(roundedTotal);
 
@@ -147,6 +146,12 @@ function calculateAndPopulate() {
     document.getElementById('PropValue').textContent = formatIndianNumber(comiValue);
     document.getElementById('LandValue').textContent = formatIndianNumber(landValue);
     document.getElementById('CArea').textContent = area;
+    
+    // Update Loft Area row
+    document.getElementById('LoftArea').textContent = loftArea;
+    document.getElementById('loftRow').style.display = (Number(loftArea) === 0) ? 'none' : 'table-row';
+
+    // Update other details (Floor number row is removed from HTML, so no flrN update)
     document.getElementById('ghasara1').textContent = ghasara;
     document.getElementById('ghasara2').textContent = ghasaraFall;
     document.getElementById('AppRate').textContent = formatIndianNumber(applicableRate);
